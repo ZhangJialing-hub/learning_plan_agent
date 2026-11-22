@@ -85,7 +85,7 @@ def list_history():
             "days": item.get("days"),
             "max_hours": item.get("max_hours"),
         }
-        for item in reverse(items)
+        for item in reversed(items)
     ]
 
 

@@ -21,8 +21,7 @@
         {
             "goal": "速成 Python",
             "days": 3,
-            "max_hours": 3,
-            "created_at": "2026-11-20 08:13"
+            "max_hours": 3
         }
     ]
 }

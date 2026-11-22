@@ -37,7 +37,7 @@ def load_plan():
             continue
         print(
             f"{item.get('day', '未知')}："
-            f"{item.get('task', '')}，"
+            f"{item.get('task', '')}"
             f"{item.get('hours', '')}小时"
         )
 

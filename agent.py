@@ -58,7 +58,9 @@ tools = [
                         "type": "string",
                         "description": "偏好名称，例如：每天最多学习时长",
                     },
-                    "value": {"type": "string", "description": "偏好内容，例如：2"},
+                    "value": {
+                        "type": "string",
+                        "description": "偏好内容，例如：2"},
                 },
                 "required": ["key", "value"],
             },
@@ -106,7 +108,7 @@ def ask_agent(user_input, conversation_history):
 
 {memory_text}调用 create_plan 时：
 - goal 只描述学习目标；学习天数单独放入 days 参数。
-- days 必须是用户提出的正整数天数；用户没说时，先询问用户，不要猜测。
+- days 优先使用用户本次提出的天数；用户没说时，使用"已知用户偏好"中的天数并说明；两者都没有，才询问用户，不要猜测。
 - max_hours 优先使用用户本次提出的时长；用户没说时，使用"已知用户偏好"中的时长并说明；两者都没有，才询问用户，不要猜测。
 
 当用户明确要求制定学习计划时：
@@ -118,7 +120,7 @@ def ask_agent(user_input, conversation_history):
 6. 不要把执行失败的任务说成已经成功完成。
 """,
         },
-          *conversation_history,
+        *conversation_history,
         {"role": "user", "content": user_input},
     ]
 
@@ -128,6 +130,7 @@ def ask_agent(user_input, conversation_history):
 
     # 最大模型请求轮数
     MAX_STEPS = 5
+    # 单个工具最大调用次数
     MAX_TOOL_ATTEMPTS = 2
 
     # 记录每个工具在本次请求中实际执行了多少次
@@ -168,7 +171,9 @@ def ask_agent(user_input, conversation_history):
             print("\n模型选择的工具：", function_name)
 
             # 初始化当前工具的执行状态
-            tool_status = {"name": function_name, "success": False, "summary": ""}
+            tool_status = {"name": function_name, 
+                           "success": False, 
+                           "summary": ""}
 
             # 检查本次请求的工具总调用次数
             if total_tool_calls >= MAX_TOTAL_TOOL_CALLS:
@@ -181,7 +186,7 @@ def ask_agent(user_input, conversation_history):
                     {"role": "tool", "tool_call_id": tool_call.id, "content": result}
                 )
 
-                print("工具执行结果：", result)
+                print("\n工具执行结果：", result)
                 continue
 
             # 记录本次工具调用
@@ -197,7 +202,9 @@ def ask_agent(user_input, conversation_history):
                 failed_steps.append(tool_status)
 
                 messages.append(
-                    {"role": "tool", "tool_call_id": tool_call.id, "content": result}
+                    {"role": "tool", 
+                     "tool_call_id": tool_call.id,
+                     "content": result}
                 )
 
                 print("工具执行结果：", result)
@@ -355,7 +362,7 @@ def ask_agent(user_input, conversation_history):
                 }
             )
 
-            print("工具执行结果：", result)
+            print("\n工具执行结果：", result)
 
     # 6. 达到最大执行轮数后停止
     print("\nAgent：达到最大执行步数，任务停止。")

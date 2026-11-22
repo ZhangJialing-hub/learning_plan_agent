@@ -1,5 +1,6 @@
 import json
 import math
+from typing import Any
 
 from config import MODEL, PLAN_FILE, client
 
@@ -71,7 +72,7 @@ def validate_plan_format(plan):
     if not isinstance(plan.get("plan"), list) or not plan["plan"]:
         return False, ["plan 必须是非空列表"]
 
-    for index, item in enumerate(plan["plan"], start=1):
+    for index, item in enumerate[Any](plan["plan"], start=1):
 
         if not isinstance(item, dict):
             return False, [f"第{index}项计划必须是对象"]
@@ -219,7 +220,9 @@ def run_agent(user_goal, days, max_hours):
             }
 
         # 返回真实执行结果
-        return {"success": True, "message": "学习计划生成并保存成功", "plan": plan}
+        return {"success": True, 
+                "message": "学习计划生成并保存成功",
+                "plan": plan}
 
     # 所有尝试都失败
     print("\n已达到最大尝试次数，计划仍未通过检查。")

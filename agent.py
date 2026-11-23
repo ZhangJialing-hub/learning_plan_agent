@@ -380,10 +380,14 @@ def ask_agent(user_input, conversation_history):
     )
 
     final_response = client.chat.completions.create(model=MODEL, messages=messages)
+    final_content = final_response.choices[0].message.content
 
-    print("\nAgent：", final_response.choices[0].message.content)
+    print("\nAgent：", final_content)
 
     show_execution_summary(completed_steps, failed_steps)
+
+    conversation_history.append({"role": "user", "content": user_input})
+    conversation_history.append({"role": "assistant", "content": final_content or ""})
 
 
 # 退出方式只有 Ctrl+C，不再识别任何退出短语

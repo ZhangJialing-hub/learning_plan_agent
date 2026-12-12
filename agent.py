@@ -159,7 +159,7 @@ def ask_agent(user_input, conversation_history):
             conversation_history.append({"role": "user", "content": user_input})
             conversation_history.append({"role": "assistant", "content": message.content or ""})
 
-            return
+            return message.content or ""
 
         # 3. 保存模型的工具调用消息
         messages.append(message.model_dump(exclude_none=True))
@@ -388,6 +388,8 @@ def ask_agent(user_input, conversation_history):
 
     conversation_history.append({"role": "user", "content": user_input})
     conversation_history.append({"role": "assistant", "content": final_content or ""})
+
+    return final_content or ""
 
 
 # 退出方式只有 Ctrl+C，不再识别任何退出短语
